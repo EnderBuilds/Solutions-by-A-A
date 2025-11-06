@@ -82,3 +82,28 @@ class MeanValueTheorem(Scene):
         self.play(Write(theorem), run_time=5)
         self.wait(3)
         self.play(FadeOut(theorem))
+class CollisionTheory(Scene):
+    def construct(self):
+        OxygenMolecule = VGroup(
+            Circle(radius=0.3, color=RED, fill_opacity=0.5),
+            Circle(radius=0.3, color=RED, fill_opacity=0.5),
+        ).arrange(RIGHT, buff=0)
+        self.add(OxygenMolecule)
+        HydrogenMolecule = VGroup(
+            Circle(radius=0.2, color=WHITE, fill_opacity=0.5, stroke_color=WHITE),
+            Circle(radius=0.2, color=WHITE, fill_opacity=0.5, stroke_color=WHITE),
+        ).arrange(RIGHT, buff=0)
+        HydrogenMolecule2 = HydrogenMolecule.copy()
+        WaterMolecule = VGroup(
+            Circle(radius=0.3, color=RED, fill_opacity=0.5),
+            Circle(radius=0.2, color=WHITE, fill_opacity=0.5, stroke_color=WHITE).next_to(Circle(radius=0.3, color=RED, fill_opacity=0.5), UP, buff=0),
+            Circle(radius=0.2, color=WHITE, fill_opacity=0.5, stroke_color=WHITE).next_to(Circle(radius=0.3, color=RED, fill_opacity=0.5), LEFT, buff=0),
+        ).rotate(np.pi / 4)
+        self.add(HydrogenMolecule.shift(LEFT * 2 + DOWN * 2), HydrogenMolecule2.shift(RIGHT * 2 + DOWN * 2))
+        self.wait(2)
+        self.play(HydrogenMolecule.animate.move_to(OxygenMolecule), run_time=3)
+        self.play(Transform(VGroup(OxygenMolecule[0], HydrogenMolecule), WaterMolecule.shift(LEFT)), run_time=3)
+        self.play(HydrogenMolecule2.animate.move_to(OxygenMolecule[1]), run_time=3)
+        WaterMolecule2 = WaterMolecule.copy().rotate(np.pi)
+        self.play(Transform(VGroup(OxygenMolecule[1], HydrogenMolecule2), WaterMolecule2.shift(RIGHT * 2)), run_time=3)
+        self.wait(2)
